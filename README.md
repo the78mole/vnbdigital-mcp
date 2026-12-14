@@ -42,6 +42,10 @@ Replace `vnbdigital-mcp` with `--from "vnbdigital-client[mcp]" vnbdigital-mcp`, 
 }
 ```
 
+If your MCP host does not see `uvx` on its `PATH` (common for desktop apps), use the
+absolute path (e.g. `~/.local/bin/uvx`) as `command`, or start it through a login shell:
+`"command": "bash", "args": ["-lc", "uvx --from 'vnbdigital-client[mcp]@latest' vnbdigital-mcp"]`.
+
 ## License
 
 MIT
