@@ -21,20 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Remove local dev source overrides
-        run: |
-          python3 - <<'EOF'
-          import re, pathlib
-          path = pathlib.Path("pyproject.toml")
-          content = path.read_text()
-          content = re.sub(
-              r"\n# Override[^\n]*\n\[tool\.uv\.sources\][^\[]*",
-              "\n",
-              content,
-              flags=re.DOTALL,
-          )
-          path.write_text(content)
-          EOF
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -65,7 +51,7 @@ jobs:
         uses: paulhatch/semantic-version@5ae1354e589c5a67345fb2c6e65b025ff676d7c7 # v6.0.7
         with:
           tag_prefix: "v"
-          major_pattern: "/(feat|fix|refactor)!:/"
+          major_pattern: "/(feat|fix|refactor|build)!:/"
           minor_pattern: "/^feat:/"
           version_format: "${major}.${minor}.${patch}"
           bump_each_commit: true
@@ -75,21 +61,6 @@ jobs:
         run: |
           sed -i 's/^version = ".*"/version = "${{ steps.version.outputs.version }}"/' pyproject.toml
 
-      - name: Remove local dev source overrides
-        run: |
-          python3 - <<'EOF'
-          import re, pathlib
-          path = pathlib.Path("pyproject.toml")
-          content = path.read_text()
-          # Remove the [tool.uv.sources] section (local path overrides are dev-only)
-          content = re.sub(
-              r"\n# Override[^\n]*\n\[tool\.uv\.sources\][^\[]*",
-              "\n",
-              content,
-              flags=re.DOTALL,
-          )
-          path.write_text(content)
-          EOF
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
